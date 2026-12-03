@@ -1,6 +1,6 @@
 ---
 name: naratix-content
-description: Product titles, descriptions and SEO text in Naratix, and the templates that write them. Use whenever the user wants titles, descriptions or SEO text set up, improved, fitted to their marketplace, tried on a product or written for many; wants to review the texts a launch wrote; wants category or brand page descriptions; asks which template a category uses, or wants one applied or retired; pastes descriptions they like or links to their product pages to take a style from; asks to redo their setup or says they switched marketplace; or mentions Template DSL, Companion Prompt, Channel Ceiling or Generation Profile.
+description: Product titles, descriptions, SEO text and Merchant Center titles in Naratix, and the templates that write them. Use whenever the user wants titles, descriptions, SEO text or titles for Google Merchant Center listings set up, improved, fitted to their marketplace, tried on a product or written for many; wants to review the texts a launch wrote; wants category or brand page descriptions; asks which template a category uses, or wants one applied or retired; pastes descriptions they like or links to their product pages to take a style from; asks to redo their setup or says they switched marketplace; or mentions Template DSL, Companion Prompt, Channel Ceiling or Generation Profile.
 ---
 
 # Naratix content
@@ -49,6 +49,7 @@ A request to redo the setup ("redo my setup", "we switched marketplace") jumps s
 |---|---|
 | Product descriptions set up, or improved — from interview answers **or** from descriptions they already have | [references/branch-description.md](references/branch-description.md) |
 | Better product titles, or SEO meta | [references/branch-title.md](references/branch-title.md) |
+| A title of its own for Google Merchant Center listings (a Merchant Center title), set up, written, read or exported | [references/merchant-center-title.md](references/merchant-center-title.md) |
 | A template applied to their shop, or to one category and everything under it — or an old one retired once something replaces it | [references/branch-mapping.md](references/branch-mapping.md) |
 | To see a template write real products before trusting it | [references/test-drive.md](references/test-drive.md) |
 | Titles, descriptions or SEO text written for many products at once (`launch-content`) | [references/bulk.md](references/bulk.md) |

@@ -1,6 +1,6 @@
 # Writing in bulk
 
-Once a template has proved itself on a test drive, `launch-content` writes one kind of content — `title`, `description`, `seo_title` or `seo_description` — for a whole selection, chosen with the products list's filters, into an Enrichment.
+Once a template has proved itself on a test drive, `launch-content` writes one kind of content — `title`, `description`, `seo_title`, `seo_description` or `merchant_center_title` (by [merchant-center-title.md](merchant-center-title.md)) — for a whole selection, chosen with the products list's filters, into an Enrichment.
 
 0. **Templates first.** `list-templates` for that kind (`product-title` or `product-description`; SEO text needs none). With none in use, `launch-content` refuses and draws no card unless you pass `template_id`: open the title or description branch, test-drive the template, apply it, then come back.
 1. **A quick test drive.** Before the first bulk launch of a kind, offer a [test drive](test-drive.md) of the template that will write it, on one or two products (`generate-title`, `generate-description`, or `generate-seo` for SEO text), even when it is the default; the user may skip it. Say a template was tested only when the user or a run in `list-runs` shows it: `template_road` only means the template is DSL-based.

@@ -25,7 +25,7 @@ The card puts what it read into your context: the file's name and `upload_id`, i
    - Rows the source gives no product code stay out of the file until the user gives their codes; never make one up.
    - Hand the file back for download, then show the card for them to pick it: `import-products` with `source: file` and their `duplicate_handling`.
 
-`template_url` in the result is a sample file the user opens in their browser; you cannot download it yourself. Offer it when the user asks what the file should look like.
+`template_url` in the result is a sample file the user opens in their browser; you cannot download it yourself. Offer it when the user asks what the file should look like: the note also names the samples for an import for Mirakl and for VTEX, which the card's **Download a sample file** opens once that switch is on.
 
 ## What a products file holds
 
@@ -33,10 +33,23 @@ The card puts what it read into your context: the file's name and `upload_id`, i
 - Each row needs a title and a product code, the code stored as text.
 - The category is the taxonomy's leaf name, or its full path joined by `/` with no spaces around it (not the " / " breadcrumb `search-catalog` shows).
 - Images and keywords are comma-separated in one cell.
-- In a CSV or XLSX, rows that share a variant group code become variants of one product.
-- The shop SKU goes in a column of its own.
-- A column that matches no field still comes in: the whole row is kept with the product as its source data, which categorization and attribute enrichment read, but it fills no field of its own. Only with a taxonomy matched and the card's Options' **Process Mirakl attribute columns** on does a column headed by one of the taxonomy's attribute codes fill that attribute.
+- Only in an import for Mirakl (below): in a CSV or XLSX, rows that share a variant group code become variants of one product, and the shop SKU goes in a column of its own.
+- A column that matches no field still comes in: the whole row is kept with the product as its source data, which categorization and attribute enrichment read, but it fills no field of its own. Only in an import for Mirakl, with a taxonomy matched and the card's Options' **Process Mirakl attribute columns** on, does a column headed by one of the taxonomy's attribute codes fill that attribute.
 - Sample rows you show the user use the file's real separator, so what they copy matches the file.
+
+## An import for Mirakl
+
+An import is for Mirakl when its products are to be created on Mirakl from Naratix afterwards: they are not on Mirakl yet, or they are but never came in through the Mirakl connector. Products already on Mirakl come in with `source: mirakl` instead.
+
+Only then pass `for_mirakl: true`. On a file's card it switches on **Import for Mirakl**, which offers the **Variant group code** and **Shop SKU** fields to map, and **Process Mirakl attribute columns** under Options; for rows it allows `parent_code`. When a file has a variant group or a shop SKU column and it is not clear the products are going to Mirakl, ask the user. For any other channel those columns stay unmapped and each row is a product of its own.
+
+## Products and their SKUs for VTEX
+
+A file of main products with their SKUs, for VTEX, comes in through the card with **Import for VTEX** on: pass `for_vtex: true` and the card opens with it on, or the user switches it on in its Map step. It turns **Import for Mirakl** off. It takes one sheet: one row per main product and one per SKU, and a **Parent code** column, empty on a main product's row and holding its main product's product code on a SKU row. The user maps Parent code; it is never matched for them.
+
+Rows link only to rows of the same file, never to products already in the shop, and every row comes in as a new product, so the card's Options keep **Create anyway**. A JSON file cannot be one. Each main product needs its own product code among the main products, and each SKU among the SKUs (a SKU may share a main product's), and the same goes for an External ID when one is mapped: a later row repeating a code or External ID of its own kind is an error row, and so is a SKU row whose Parent code names no main product's row in the file; a main product's row with no SKU rows comes in on its own. Rows you send work the same way with `for_vtex: true` ([rows-import.md](rows-import.md)).
+
+When the main products and their SKUs sit on two sheets, merge them into one first with your file tools, one row per main product and one per SKU, the SKU sheet's link to its product as Parent code. Hand the file back for download, then open the card for the user to pick it.
 
 ## What a taxonomy file holds
 

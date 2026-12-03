@@ -12,6 +12,7 @@ Every launch preview (the call without `confirm`) carries `credits`: the `total`
 - **`after` below zero:** it can start, and may end up to that much below zero; say both.
 - **The card asks again** when the user changes an option that changes the credits, and its table follows; Start waits for it. A yes typed after such a change carries the card's settings, as its context says.
 - **A single text** (`generate-title`, `generate-description`, `generate-seo`) starts at once, with no preview: its answer says what it used and what is left; pass that on.
+- **A retry** sized by `control-enrichment` (`retry`, `retry_failures`) carries `credits` as well: say its total with the question. A total of 0 means the credits for that work were already used.
 
 Completion: the user saw what the launch uses, step by step, and what is left, before saying yes.
 
