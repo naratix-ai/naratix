@@ -13,7 +13,7 @@ The go-ahead and following background work go by the `naratix-operator` skill; r
 
 `list-insights` leads with `analysis`: the findings of the shop's last analysis, most valuable first, each saying what the shop does well or badly and why. `checked` means its number and its cause were both tested, `hypothesis` that only a change proves the cause; `naratix` means the action is work here, `outside` that it is the owner's (advertising, delivery, stock, the store's pages). Start here, before the fixes.
 
-1. Open the findings worth acting on with `finding_id`: the numbers, what was ruled out, what to do.
+1. Open the findings worth acting on with `finding_id`: the numbers, what was ruled out, what to do, `watch` (its number then and now) and `list_question`: `ask-shop-data` lists what it is about today.
 2. No analysis yet, or `signals` raised since the last one: offer `act-on-insights` `action: analyse_shop`. Its preview says what it uses; it takes about 45 minutes, and nothing is used when it ends without findings; `action: stop_analysis` stops one.
 3. A why-question the findings leave open, or a number the user doubts: ask the sources yourself with `ask-shop-data`, by the method in [references/investigating.md](references/investigating.md).
 

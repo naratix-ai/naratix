@@ -72,7 +72,7 @@ Preview links to send someone outside the shop show each product's current descr
 
 Before changing anything on a shop that has been used before, look at what is there. All read-only.
 
-- `list-templates` — every template of every kind (step 2 reads it); `template_type` narrows to one kind.
+- `list-templates` — every template of every kind (step 2 reads it); `template_type` narrows to one kind. A row's `mirakl_fields` are the Mirakl fields its texts are exported to: revising such a template, the copy takes them with `setup-connector`'s `swap_export_template`, as the `naratix-channels` skill says.
 - `get-template` — the full body of one template: the DSL, the Companion Prompt, the stylesheet. Read the existing template before revising it, or `from_template_id` carries over fields nobody has seen.
 - Its `versions` — what it was before each save in the app's template editor, newest first. To bring one back: read it with `version_id`, tell the user what differs from now, and on their yes call `create-template` with `from_template_id` and `from_version_id`. That makes a new template, the original untouched; then offer to make it the default or map it where the original is (`set-default-template`, `map-template-to-category`).
 - `get-template-mapping` — what a category stores versus what actually resolves there. See [references/branch-mapping.md](references/branch-mapping.md).

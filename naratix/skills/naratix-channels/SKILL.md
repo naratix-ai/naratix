@@ -35,6 +35,8 @@ A Mirakl marketplace has its own fields. Bringing a taxonomy in from Mirakl, and
 
 **Completion:** the user heard that picked fields are kept and the result goes live with no review, said yes, heard how it ended, and knows where the Mapping tab shows it.
 
+The Mapping tab's **Custom description exports** rows say which description template writes which Mirakl field. `list-connectors` counts a Mirakl connector's rows, and `list-templates` lists each template's `mirakl_fields`; a template those rows name cannot be archived. When the user revised such a template into a copy (`create-template` with `from_template_id`), `setup-connector` with `action: swap_export_template`, `template_id` (the original) and `new_template_id` (the copy) points its rows at the copy, the shop's owner only, after a preview and their yes. Tell them the export sends Mirakl's own text in those fields until the copy's texts are written: **Generate Mirakl descriptions** on the products list in the app.
+
 ## Send products
 
 `export-products` sends a selection, chosen with the products list's filters, to one `channel`, as the products list's Export menu does.
