@@ -1,6 +1,6 @@
 ---
 name: naratix-attributes
-description: Enriching product attributes in Naratix — filling a taxonomy's attribute values (colour, size, capacity…). Use when the user wants attributes filled or enriched, asks how an attribute enrichment is going or why products failed, asks what the results hold, wants enriched values reviewed, approved, reset or enriched again, wants to try a few products first or says values come out wrong, or wants an attribute's description or an enrichment instruction changed, or the values translated.
+description: Enriching product attributes in Naratix — filling a taxonomy's attribute values (colour, size, capacity…). Use when the user wants attributes filled, custom web searches or search formulas for enrichment, asks how an attribute enrichment is going or why products failed, asks what the results hold, wants enriched values reviewed, approved, reset or enriched again, wants to try a few products first or says values come out wrong, or wants an attribute's description or an enrichment instruction changed, or the values translated.
 ---
 
 # Naratix attributes
@@ -25,7 +25,7 @@ One product's value set by hand: `edit-product` (the `naratix-operator` skill's 
 
    `extra_fields` enriches fields the taxonomy lacks, for this run only. Use it only when the user asks for such fields.
 
-   **More settings:** how the web is searched, re-matching only, word-for-word quotes, variations and found photos. When the user's words or the results point to one (products hard to find on the web: a stronger `search_mode`, which uses more credits), ask with the question tool as [references/more-settings.md](references/more-settings.md) says.
+   **More settings.** For hard-to-find products, custom searches, re-matching, quotes, variations and found photos, follow [references/more-settings.md](references/more-settings.md). Turn the user's rule into a `search_template` and show actual queries from `search_preview` before asking to launch.
 3. **Offer a trial** when the selection is over about 50 products: *Try a few first*, below. The user may decline it.
 4. **Size it, then launch**, as the `naratix-operator` skill's *The go-ahead* says: the size gives the number of products and a plain account of what goes in and what comes out; tell the user both. Keep the `enrichment_id` the launch returns.
 
