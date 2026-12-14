@@ -10,15 +10,20 @@ A template reads differently on a product with five facts than on one with fifty
 4. Where no card shows, `list-runs` (`kind: generation`, each `run_id`): `completed` comes with an excerpt of the text — report it ready; `failed` comes with the reason — say plainly that it failed and nothing on the product changed.
 5. Read the results with the customer, in their language, judging the texts as written in the shop's language, against the checks below. Read them yourself as well; a second opinion from another model is not a reading.
 
-For a title template, run the same shape but end in `generate-title`; see [branch-title.md](branch-title.md).
+For a title template, run the same shape but end in `generate-title`. For SEO, `generate-seo` shows the requested fields alongside the facts. Without a card, read `list-runs` using the returned `run_id`. **Preview for the whole category** asks for a separate preview for each field. Check the taxonomy language, carry forward the field’s template id and agreed instructions, and wait for approval before starting. See [branch-title.md](branch-title.md).
+
+## Comparing two versions
+
+With the customer's go-ahead for both samples, use the same products, taxonomy, fields and language. Change one thing at a time. Try a sparse listing and two similar variants. Judge the texts before revealing the template names. When asked to judge, give your pick and the sentence that earned it. Allow a tie or neither. Keep the existing default until a replacement is approved.
 
 ## What to check
 
 - **Length** against the template's sections and total. Models run long; a result well past the target means the numbers in the template do not add up, or the target was padded.
-- **The same facts repeated.** A thin product under a long template says its few facts several times. That is the template's length, not the data.
+- **Usefulness.** Say what a buyer can decide or do after reading the prose. If the full answer is already a row of specifications, check the [field guidance](companion-prompt.md#when-copy-feels-mechanical).
+- **Repetition.** Keep facts consistent across the prose, specification table and standalone FAQ. Check for paragraphs that repeat each other or follow the same feature and benefit formula.
 - **Sentences about the data** — "as mentioned in the data", "the listing describes it as" — instead of about the product.
 - **The opening.** A first sentence that restates the title, or several products opening the same way.
-- **Invented specifics:** a compatibility, an included item, a figure the data does not give. Typical statements about what a product of this kind does are fine.
+- **Grounding.** Check every claim and suggestion against the source, particularly compatibility, fit limits, included items and exclusions. Reject a polished answer that changes the facts.
 - **Markup** the template did not ask for: stray tags, bold inside lists.
 - **Titles:** the cap on the longest product, the order, and what a missing element did.
 
@@ -28,4 +33,4 @@ Each finding points to one line of the template to change. Change that line, the
 
 ## When several products come back thin
 
-One thin result is a thin product. Several thin the same way is the catalogue, not the template — stop adjusting the template and offer a quality check instead (the `naratix-quality` skill).
+Check whether the facts needed to answer the buyer's question are present. If they are missing across the category, offer a quality check with the `naratix-quality` skill. If they are present, review the field guidance and length.

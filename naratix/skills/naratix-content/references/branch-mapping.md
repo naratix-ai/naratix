@@ -4,7 +4,7 @@ Where a template serves from is decided by mappings, resolved per product by wal
 
 ## Whole shop
 
-`set-default-template`, with `template_type` saying which kind (`product-description`, `product-title`, `category-description`, `brand-description`).
+`set-default-template`, with `template_type` saying which kind (`product-description`, `product-title`, `product-merchant-center-title`, `product-seo-title`, `product-seo-description`, `category-description`, `brand-description`). SEO defaults apply only in their language. SEO uses no category mappings.
 
 Each kind keeps its own default, so setting a brand default never disturbs the product one. The previous default of that kind hands off explicitly — its flag is cleared, exactly one default remains — and comes back in the response as `previous_default`.
 

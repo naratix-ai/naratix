@@ -23,7 +23,7 @@ Say which rung was used. For extra same-category pages where only the content ma
 1. Ignore whitespace-only differences.
 2. Align the examples by tag skeleton. Where the skeleton itself matches, compare the text inside; where one example has more copies of a sibling block than another (3 bullets vs 5), that block is a **loop candidate**, not a text difference.
 3. Text identical in every example → **literal markup**, kept verbatim: brand promises, section headings, boilerplate. This is how a standing promise like "Livrare gratuită peste 200 lei" survives.
-4. Text that differs → a **typed placeholder**, named for its role (`headline`, `intro`, `garantie`), one per line, per the DSL reference.
+4. Text that differs → a **typed placeholder**, named for its role (`headline`, `intro`, `garantie`), keeping neighbouring text and punctuation intact.
 5. A loop-candidate block becomes ONE `@foreach` over an `array<…>` placeholder — never `bullet_1`, `bullet_2`, `bullet_3`.
 6. Numbers and units inside varying sentences stay part of the string placeholder — the DSL substitutes only strings inline.
 

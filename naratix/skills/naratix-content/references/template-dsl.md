@@ -14,7 +14,7 @@ Each distinct `name` becomes a required LLM response field. `name` must be word 
 
 **Only string values substitute inline.** The renderer replaces a placeholder in the body only when the LLM's value is a string — an inline `{{integer::…}}`, `{{number::…}}`, or `{{boolean::…}}` is never substituted and ships as raw placeholder text in the customer-facing description. The one integer with a purpose is the `@images` count directive (below), which is consumed by the image parser, not printed. So: printable content is `string`, repeatable content is `array<…>`; a numeric value the text should mention (weight, capacity) is just part of a string placeholder's guidance.
 
-**One placeholder per line.** The parser is greedy: two `{{…::…}}` on the same line merge into one corrupt match and the first placeholder is never filled. Put each placeholder in its own tag on its own line.
+**Inline fields.** Several string fields may share one line, as in `<p>{{string::intro}} {{string::detail}}</p>`. Use separate lines when that makes a layout easier to read.
 
 **Engine-reserved names** — `product_title`, `product_images`, `image_count`, `img` belong to the engine: use them only in the exact constructs this reference shows, never as content placeholders you invent guidance for. `image_count` is never written in a template body, not even as an `@images` cap (`create-template` and the app refuse it: name the cap yourself, e.g. `shown_image_count`). For a `product_images` loop the engine adds it, and the Companion Prompt guides it by that name.
 
@@ -124,16 +124,15 @@ A heading outside a loop renders above an empty array, and one inside it repeats
 
 ## What silently breaks a template
 
-Malformed constructs leak into customer-facing output as raw text. Connected, `create-template` refuses a body with any of items 1–6 or 8, one `L{line}: message` per finding, and saves nothing: fix those lines and call again. What saves but deserves a look comes back as `lint_warnings` (a tag no channel keeps, a stylesheet class unused or missing). The shop's own ceiling, item 7, nothing checks for you, and standalone nothing checks at all. Before delivering, walk the body once against this list:
+Malformed constructs leak into customer-facing output as raw text. Connected, `create-template` refuses a body with any of items 1–5 or 7, one `L{line}: message` per finding, and saves nothing: fix those lines and call again. What saves but deserves a look comes back as `lint_warnings` (a tag no channel keeps, a stylesheet class unused or missing). The shop's own ceiling, item 6, nothing checks for you, and standalone nothing checks at all. Before delivering, walk the body once against this list:
 
-1. Two placeholders on one line (greedy-parser corruption — see above).
-2. An inline non-string placeholder (`{{integer::…}}` outside an `@images` directive) — never substituted, ships as raw text.
-3. `@foreach` without its `@end`, or `@images` without `@endimages` — the raw directive text ships in the description.
-4. Spellings from other template languages that look right but aren't: `@endforeach` (must be `@end`), `{{ $item }}` in a loop body (must be `{!! $item !!}`).
-5. Placeholder names with hyphens, dots, or spaces — never matched, never filled.
-6. A reserved name used as an authored placeholder.
-7. Tags outside the ceiling — the engine won't strip them; the channel will.
-8. An `array<…>` placeholder written inline, outside a loop — only strings substitute in place, so the raw placeholder text ships. Arrays exist to be looped.
+1. An inline non-string placeholder (`{{integer::…}}` outside an `@images` directive) — never substituted, ships as raw text.
+2. `@foreach` without its `@end`, or `@images` without `@endimages` — the raw directive text ships in the description.
+3. Spellings from other template languages that look right but aren't: `@endforeach` (must be `@end`), `{{ $item }}` in a loop body (must be `{!! $item !!}`).
+4. Placeholder names with hyphens, dots, or spaces — never matched, never filled.
+5. A reserved name used as an authored placeholder.
+6. Tags outside the ceiling — the engine won't strip them; the channel will.
+7. An `array<…>` placeholder written inline, outside a loop — only strings substitute in place, so the raw placeholder text ships. Arrays exist to be looped.
 
 ## Worked example
 
