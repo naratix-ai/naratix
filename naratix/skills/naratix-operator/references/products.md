@@ -8,7 +8,7 @@
 
 ## Changing one product
 
-`edit-product` changes one product as its page in the app does: title, description, SEO texts, brand, code, external id, category, attribute values, and its photos (the Gallery). It draws no card, so the go-ahead is asked in the chat.
+`edit-product` changes one product as its page in the app does: title, description, SEO texts, brand, code, external id, EAN, manufacturer code, supplier code, category, attribute values, and its photos (the Gallery). It draws no card, so the go-ahead is asked in the chat.
 
 1. **Read what is there** when the user's ask depends on it: `show-product` for the values, texts and category; the Gallery's positions come in `edit-product`'s own answer (`gallery`, from 1, as `launch-images` counts `photo_positions`).
 2. **Preview every change in one call**, without `confirm`: all the fields the user asked for together. `reset_values` (the Attributes tab's Reset) and `variation` (create a copy under a main product, or delete a variation) each go in a call of their own. Texts, values and the category change in `taxonomy_id`, else the shop's default; write them in that taxonomy's language.

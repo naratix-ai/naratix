@@ -6,14 +6,14 @@ Offer one when the user's words or the shop's photos point to it, and ask before
 
 | When | Offer | Say |
 |---|---|---|
-| Photos are small or come out blurred | `upscale: true` (on by default at 2k and 4k, off at 1k) | Upscaling uses credits for the photos that need it; off, a small photo comes out smaller and is flagged. |
-| A marketplace asks for a size other than the quality | `target_size` (`1k`, `2k`, `4k`), edits only | |
-| Cutouts fail on hard products (glass, hair, thin parts) | `redraw_if_cutout_fails: true`, on white, colour or gradient | It uses more credits, and a redrawn photo is AI-made and marked so. |
+| Photos are small or come out blurred | `upscale: true` (on by default at 2k, off at 1k) | Upscaling uses credits for the photos that need it; off, a small photo comes out smaller and is flagged. |
+| A marketplace asks for a size other than the quality | `target_size` (`1k`, `2k`), edits only | |
+| Many photos are tiny, or tiny ones are being skipped | `max_enlargement` (`2`, `3`, `4` by default, `6`, `8`), edits only | A photo that needs more enlargement than this to reach the size is skipped, because AI invents details on photos that small. Higher lets more through, with more risk; lower is stricter. |
 | A soft studio backdrop | `background: gradient`, `background_gradient` top then bottom as #RRGGBB | A generated photo still comes out on white. |
 | A look for the new photos (an angle, props to avoid, brand rules) | `generation_notes` | Ask whether they join the house style (`generation_notes_mode: add`, the default) or replace it (`replace`). |
 | Some photos show another variant, or the main photo is the best | `reference_photos` (`primary`, `first_2`, `first_4` by default, `all`) | |
 | The shop has only infographics or composites of a product | `recreate_from_marketing: true` | The result is generated, checked like any generated photo. |
-| A concern the check should catch (a watermark, a sticker) | `check_for`, in their words | It adds checks, never removes one. |
+| A concern the check should catch (a sticker, a shop's label) | `check_for`, in their words | It adds checks, never removes one. Changed text and watermarks are always checked. |
 | Find returns little or nothing: products hard to find on the web | `search_mode`: `aggressive` (more searches and pages), `ean` (the barcode first, for products with barcodes), `translated` (titles in another language than the shop's); or `search_engine: bing`, the alternative engine, when the usual one finds nothing usable (for every run, the shop's owner picks **Alternative** under **Web search engine** in **Shop settings**) | The alternative engine is slower. Products with saved web pages reuse them. |
 | They know where good photos are, or a site's photos are poor | `preferred_sites`, `blocked_sites` | |
 | Found photos are lifestyle shots with much background | `max_background` (a percentage) | |

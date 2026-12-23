@@ -56,7 +56,7 @@ A **trial** enriches a few products, shows where attributes come out wrong, and 
 | Sources that disagree and need a rule (prefer the maker's specification, metric units) | A note for deciding values (`step: deciding_values`; the fast method only) |
 | Something true of this batch only | `instructions` on the launch, for this run only |
 
-- A category's note (`target: category_note`) covers products placed in that category itself, not its subcategories, and is used there instead of the taxonomy's (`target: taxonomy_note`).
+- A category's note (`target: category_note`) covers products placed in that category itself, not its subcategories, and is read there together with the taxonomy's (`target: taxonomy_note`).
 - A description is part of the taxonomy: it shows in the app and goes out wherever the taxonomy is sent. Keep it a definition of the attribute, and put rules in notes.
 - On a taxonomy kept in step with a marketplace, prefer a note: an update from the marketplace can bring back its own descriptions.
 - Enriching in a language reads only descriptions and the notes of that run.

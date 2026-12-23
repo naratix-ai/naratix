@@ -76,6 +76,7 @@ Before changing anything on a shop that has been used before, look at what is th
 - `get-template` — the saved prompt for a title or SEO field, or the body, Companion Prompt and stylesheet for a description. Read the existing template before revising it, or `from_template_id` carries over fields nobody has seen.
 - Its `versions` — what it was before each save in the app's template editor, newest first. To bring one back: read it with `version_id`, tell the user what differs from now, and on their yes call `create-template` with `from_template_id` and `from_version_id`. That makes a new template, the original untouched; then offer to make it the default or map it where the original is (`set-default-template`, `map-template-to-category`).
 - `get-template-mapping` — what a category stores versus what actually resolves there. See [references/branch-mapping.md](references/branch-mapping.md).
+- Common blocks (`template_type: common-block`): rules written once that templates use by reference. Before writing or revising a template's instructions, read [references/common-blocks.md](references/common-blocks.md).
 - `list-runs` — the shop's past runs, and the way to read back anything you started where no card shows, since nothing else is pushed back. `kind: generation` with the `run_id` a generate tool returned gives the run's status, why it failed if it did, and the finished text (a description as an excerpt beside its preview link).
 
 ## Conduct

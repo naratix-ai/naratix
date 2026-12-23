@@ -5,7 +5,7 @@ description: Improving product photos in Naratix with Image Studio — finding n
 
 # Naratix images
 
-**Image Studio** works on a product's photos and proposes **image candidates**: new or improved photos a person approves before they reach the product. It can find new photos of the product on the web, edit the backgrounds of the existing ones, or generate new photos from them. One exception to approval is `fill_empty` (*Improve images*, step 2). Every launch is sized and agreed first (the `naratix-operator` skill's go-ahead rules). A generated photo or a photo set in a scene is marked as AI-made, which the law requires; a photo found on the web comes as it was published.
+**Image Studio** works on a product's photos and proposes **image candidates**: new or improved photos a person approves before they reach the product. It can find new photos of the product on the web, edit the backgrounds of the existing ones, or generate new photos from them. One exception to approval is `fill_empty` (*Improve images*, step 2). Every launch is sized and agreed first (the `naratix-operator` skill's go-ahead rules). A generated photo or a photo set in a scene is marked as AI-made, and an edited one as edited with AI, which the law requires; a photo found on the web comes as it was published.
 
 A change by hand to one product's Gallery (a photo added by its link, removed, reordered or copied to its variations) is `edit-product`, as the `naratix-operator` skill's [products](../naratix-operator/references/products.md) page says.
 
@@ -32,7 +32,7 @@ When the main products show no photos, the photos may sit on their variations, a
    | `run` | — | `find_images` (new photos from the web), `edit_backgrounds`, `generate_variants` (new photos made from the existing ones). One or more. |
    | `images` | all | Which of each product's photos: `primary`, `first_2`, `first_4` or `all`. |
    | `apply_to` | main | The selected main products, their variations, or both. |
-   | `quality` | 2k | Output size: 1k, 2k or 4k. |
+   | `quality` | 2k | Output size: 1k or 2k. |
    | `background` | white | White, a `colour` (`background_colour`, as #RRGGBB), a `scene` (describe it in `scene`), or `keep` the photo's own. `keep` applies to edits only: a generated photo comes out on the white, colour or scene chosen, and on white with `keep`. |
    | `aspect` | 1:1 | The shape edited and generated photos come out in, width:height, such as 4:5 when a marketplace asks for it. |
    | `min_size` | — | With `find_images`: leaves out found photos smaller than this many pixels on a side. |
@@ -43,7 +43,7 @@ When the main products show no photos, the photos may sit on their variations, a
 
    At most one question is the user's to answer, once, in the chat or on the card: on a `find_images` run without `auto_approve_strong` over products that have no photos, whether those get the strong found photos at once, so the other steps have something to work on (`fill_empty`, which never goes with `auto_approve_strong`); on `edit_backgrounds` with `auto_approve_strong`, whether approved photos go in place of the originals instead of alongside them (`replace_originals`). Explain `fill_empty` before the go-ahead, and pass an answer the user already gave; otherwise the card asks it, and their go-ahead needs it.
 
-   **More settings.** Every other Image Studio setting is a parameter too: upscaling, a gradient, the edits' size, redrawing failed cutouts, instructions for the new photos and which photos they learn from, what the check also looks for, and how Find searches. When the user's words or their photos point to one, ask with the question tool as [references/more-settings.md](references/more-settings.md) says, and say when it uses more credits.
+   **More settings.** Every other Image Studio setting is a parameter too: upscaling, a gradient, the edits' size, the largest enlargement a photo may need, instructions for the new photos and which photos they learn from, what the check also looks for, and how Find searches. When the user's words or their photos point to one, ask with the question tool as [references/more-settings.md](references/more-settings.md) says, and say when it uses more credits.
 
    **Draw from a description.** When the products have no photo, offer `generate_variants` with `from_description`:
 
